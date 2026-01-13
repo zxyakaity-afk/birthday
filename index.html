@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Wife - Younes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hk-pink: #ffb7ce;
+            --hk-dark-pink: #f25c7d;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            min-height: 100%;
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff0f3;
+        }
+
+        /* HELLO KITTY BACKGROUND */
+        .bg-wallpaper {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)),
+                              url('https://i.pinimg.com/originals/f5/83/87/f58387431e50586e3f054737e9301657.png');
+            background-size: 150px;
+            background-repeat: repeat;
+            z-index: -1;
+        }
+
+        /* PIXEL BLOSSOM OVERLAY */
+        #blossom-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://i.pinimg.com/originals/1b/4b/81/1b4b819f7292215c0e0b3c22b1c67623.gif');
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* START SCREEN */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+            background-image: url('https://i.pinimg.com/originals/f5/83/87/f58387431e50586e3f054737e9301657.png');
+            background-size: 120px;
+            background-color: #fff0f3;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        .heart-btn {
+            font-size: 110px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.95);
+            border: 5px solid var(--hk-pink);
+            border-radius: 50%;
+            padding: 20px;
+            animation: heartbeat 1.5s infinite;
+            outline: none;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.2); }
+            28% { transform: scale(1); }
+        }
+
+        #page1, #page2 {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .container-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 40px;
+            border: 8px solid var(--hk-pink);
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hk-img { width: 130px; margin-bottom: 20px; }
+
+        .next-btn {
+            margin-top: 25px;
+            padding: 15px 40px;
+            background: var(--hk-dark-pink);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .letter-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #333;
+            text-align: left;
+            white-space: pre-line;
+        }
+
+        .personal-note {
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border: 2px dashed var(--hk-dark-pink);
+            color: #d6336c;
+        }
+
+        .wife-photo {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            border: 8px solid var(--hk-pink);
+            margin: 30px auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--hk-dark-pink); font-size: 3rem; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-wallpaper"></div>
+    <div id="blossom-bg"></div>
+
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/ugqquv.MP3" type="audio/mpeg">
+    </audio>
+
+    <div id="overlay">
+        <div style="background: rgba(255,255,255,0.9); padding: 15px 25px; border-radius: 20px; margin-bottom: 30px; border: 3px solid var(--hk-pink);">
+            <h2 style="color: var(--hk-dark-pink); font-family: 'Dancing Script', cursive; font-size: 2.2rem; margin: 0;">For My Beautiful Wife</h2>
+        </div>
+        <button class="heart-btn" onclick="startExperience()">💖</button>
+        <p style="margin-top: 25px; font-weight: bold; color: var(--hk-dark-pink); background: white; padding: 8px 20px; border-radius: 20px; border: 2px solid var(--hk-pink);">TAP HEART TO ENTER</p>
+    </div>
+
+    <div id="page1">
+        <div class="container-box">
+            <img src="https://upload.wikimedia.org/wikipedia/en/0/05/Hello_kitty_character_portrait.png" class="hk-img">
+            <h1>Happy Birthday, My Love!</h1>
+            <p style="font-size: 1.3rem; color: #555;">Today is a very special day because of you...</p>
+            <button class="next-btn" onclick="showLetter()">Open My Letter 🎀</button>
+        </div>
+    </div>
+
+    <div id="page2">
+        <div class="container-box">
+            <img src="https://upload.wikimedia.org/wikipedia/en/0/05/Hello_kitty_character_portrait.png" style="width: 80px;">
+            <h1>My Life, My Everything</h1>
+            <div class="letter-content">
+                Today is not just your birthday. Today is a celebration of you — your smile that melts my heart, your eyes that feel like home, and your soul that changed my life forever. From the moment you entered my world, everything became softer, warmer, and more meaningful.
+
+                Loving you is the easiest thing I have ever done. You make every ordinary day feel special, every quiet moment feel full, and every future dream feel possible. With you, I discovered what real happiness feels like — a calm joy mixed with deep excitement, a love that grows stronger every single day.
+
+                I love the way you laugh, the way you care, the way your presence alone makes me feel safe. You are not just my wife, you are my best friend, my comfort, my peace, and my greatest blessing. Every year that passes, I fall for you again in a deeper, stronger way.
+
+                I promise to stand by you, to grow with you, to protect your heart, and to build a beautiful life with you — full of love, laughter, and unforgettable memories. I am so proud of the woman you are and so grateful that I get to walk this life with you.
+
+                Happy birthday, my love. May this year bring you all the happiness you give to others, and may you always feel how deeply, endlessly, and madly loved you are — by me.
+
+                <div class="personal-note">
+                    nbghiiiiiiiiiiiiiiiiiiiiiiiikkkkkk amountiii a33333333333 3yit w ana ndirlk fi hada bsh i am so happy sweetie nhbk bzffffff i am so fucking happy drti 17 3am w rki tkbri m3aya nhbk bzf its been really happy time ijn my life since i met 23 october 2024 w wla wahad mal afdl achhor 3ndi , nhbkkk bzffffffffffffffff ik u will really like this , mala ghdi tnkhl3i fi next gifts , nhbkkkkk bzfffffff bntiiiii nbghikkkk i love u alooot bntiii i am so happy for u walah bzfff bzff nhbk bzfffff , i am excited to make a happy family and calm 🌸
+                </div>
+            </div>
+
+            <img src="https://i.ibb.co/whwMn8hD/IMG-20260113-230916.jpg" class="wife-photo" alt="Happy Birthday My Love">
+
+            <p style="font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--hk-dark-pink); margin-top: 30px;">Forever Yours, Younes</p>
+        </div>
+    </div>
+
+    <script>
+        function startExperience() {
+            var music = document.getElementById('bg-music');
+            music.play();
+            var overlay = document.getElementById('overlay');
+            overlay.style.opacity = '0';
+            setTimeout(function() {
+                overlay.style.visibility = 'hidden';
+                document.getElementById('page1').style.display = 'block';
+            }, 1000);
+        }
+
+        function showLetter() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+            document.getElementById('blossom-bg').style.opacity = '1';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
